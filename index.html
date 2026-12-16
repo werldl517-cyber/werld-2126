@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080f20" />
+    <meta
+      name="description"
+      content="转动一颗小星球，投出一颗行星，看看一生有多少周。WERLD · 2126，一座关于时间与引力的交互实验室。"
+    />
+    <title>WERLD · 2126 — 百年星球</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+    <div id="shell">
+      <header class="top">
+        <div class="brand">
+          <img src="/mark.svg" alt="" width="44" height="44" />WERLD
+          <span>2126</span>
+        </div>
+        <nav>
+          <button id="sound" class="tool"><i data-icon="volume-off"></i></button
+          ><button id="info" class="tool"><i data-icon="info"></i></button
+          ><button id="lang">EN</button>
+        </nav>
+      </header>
+      <main id="home">
+        <section class="intro">
+          <div class="eyebrow"><span></span><b id="day"></b></div>
+          <h1 data-zh="百年星球" data-en="Tiny planet">百年星球</h1>
+          <p
+            data-zh="从今天出发，去看一百年后的世界。"
+            data-en="A small world with a hundred years to go."
+          >
+            从今天出发，去看一百年后的世界。
+          </p>
+        </section>
+        <section id="world">
+          <div class="space">
+            <div class="ring"></div>
+            <div class="ring ring2"></div>
+            <img id="poster" src="/mark.svg" alt="" /><canvas
+              id="planet"
+              aria-label="3D"
+            ></canvas>
+          </div>
+          <div class="planet-controls">
+            <button class="tool" id="mode"><i data-icon="moon"></i></button
+            ><button class="tool" id="spin"><i data-icon="pause"></i></button
+            ><button class="tool" id="reset">
+              <i data-icon="rotate-ccw"></i></button
+            ><span id="hint"></span>
+          </div>
+        </section>
+        <section class="links">
+          <button data-lab="time">
+            <span class="tile"
+              ><svg viewBox="0 0 48 48">
+                <path d="M7 42h34L27 29H18Z" fill="#c58563" />
+                <path d="M16 38l4-21h8l5 21" fill="#fff8d9" />
+                <path d="M19 22h10l1 6H18zm-2 11h15l1 5H16z" fill="#ff7857" />
+                <path d="M17 12h14l-7-7zM15 16h18v3H15z" fill="#ff9c72" />
+                <path d="M20 12h8v4h-8zm10 1 15-6v10l-15-2z" fill="#ffe79a" />
+                <path
+                  d="M5 42q6-4 13 0t13 0 12 0"
+                  fill="none"
+                  stroke="#89dfdc"
+                  stroke-width="3"
+                /></svg></span
+            ><span
+              ><strong data-zh="百年灯塔" data-en="Century clock"
+                >百年灯塔</strong
+              ><small data-zh="倒数到 2126 年" data-en="Count down to 2126"
+                >倒数到 2126 年</small
+              ></span
+            ><i data-icon="arrow-up-right"></i>
+          </button>
+          <button data-lab="gravity">
+            <span class="tile"
+              ><svg viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="13" fill="#aea5fc" />
+                <path d="M13 30q16 4 21-14a13 13 0 0 1-21 14" fill="#7e6bdd" />
+                <ellipse
+                  cx="24"
+                  cy="24"
+                  rx="22"
+                  ry="6.5"
+                  fill="none"
+                  stroke="#ffcfaa"
+                  stroke-width="2.5"
+                  transform="rotate(-30 24 24)"
+                />
+                <circle cx="10" cy="10" r="3.5" fill="#ffd796" />
+                <circle cx="40" cy="36" r="2" fill="#c2adfe" /></svg></span
+            ><span
+              ><strong data-zh="引力实验室" data-en="Gravity lab"
+                >引力实验室</strong
+              ><small
+                data-zh="亲手发射一颗行星"
+                data-en="Launch a planet into orbit"
+                >亲手发射一颗行星</small
+              ></span
+            ><i data-icon="arrow-up-right"></i>
+          </button>
+          <button data-lab="life">
+            <span class="tile"
+              ><svg viewBox="0 0 48 48">
+                <path d="M5 39q18-10 38 0l-6 4H11" fill="#4fa995" />
+                <path
+                  d="M23 39Q24 18 36 10M24 34L12 19"
+                  fill="none"
+                  stroke="#ffc38c"
+                  stroke-width="3"
+                />
+                <path d="M24 29Q7 31 6 13q17 0 18 16" fill="#4fcea7" />
+                <path d="M25 23Q24 6 43 5q0 18-18 18" fill="#b4ea95" />
+                <circle cx="13" cy="7" r="2" fill="#ffe6a8" /></svg></span
+            ><span
+              ><strong data-zh="生命日历" data-en="Life in weeks"
+                >生命日历</strong
+              ><small
+                data-zh="用一周一格画出一生"
+                data-en="A lifetime, one week at a time"
+                >用一周一格画出一生</small
+              ></span
+            ><i data-icon="arrow-up-right"></i>
+          </button>
+        </section>
+      </main>
+      <footer class="bottom">
+        <span>2026.12.16</span>
+        <div class="trail"><i></i></div>
+        <button data-lab="time" id="ticker"></button>
+        <div class="trail"></div>
+        <span>2126.12.16</span>
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="lab-title">
+      <div class="dialog-top">
+        <h2 id="lab-title"></h2>
+        <button class="tool" id="close"><i data-icon="x"></i></button>
+      </div>
+      <div class="lab-content"></div>
+    </dialog>
+    <noscript><a href="./century.html">WERLD · 2126 — 百年时钟</a></noscript>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>WERLD · 2126 | 百年时钟</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 50% 100%, #194558, transparent 70%), #080f20;
+      color: #f6f4e4;
+      text-align: center;
+      display: grid;
+      place-items: center;
+      font: 16px system-ui;
+    }
+    main {
+      width: min(90%, 760px);
+    }
+    svg {
+      width: min(210px, 42vw);
+    }
+    p,
+    small {
+      color: #91dbca;
+      letter-spacing: 0.14em;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 72px);
+      letter-spacing: -0.04em;
+      margin: 12px;
+    }
+    time {
+      display: block;
+      font: clamp(17px, 4vw, 34px) monospace;
+      color: #ffc38c;
+      margin: 32px 0;
+    }
+    progress {
+      display: block;
+      width: 100%;
+      height: 6px;
+      accent-color: #ffb176;
+      margin: 20px 0;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      font: 14px monospace;
+      color: #a8b9ce;
+    }
+  </style>
+  <main>
+    <svg viewBox="0 0 240 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="o" x2="0.3" y2="1">
+          <stop stop-color="#85f4cf" />
+          <stop offset="1" stop-color="#136592" />
+        </linearGradient>
+      </defs>
+      <circle cx="120" cy="105" r="80" fill="url(#o)" />
+      <path
+        d="M51 65Q90 38 135 64T199 97M41 103Q105 82 126 103T193 134M54 150Q82 119 114 145T174 159"
+        stroke="#09305e"
+        stroke-opacity=".35"
+        stroke-width="14"
+        fill="none"
+      />
+      <ellipse
+        cx="120"
+        cy="105"
+        rx="117"
+        ry="23"
+        transform="rotate(-22 120 105)"
+        fill="none"
+        stroke="#ffe1a9"
+        stroke-width="4"
+      />
+      <circle cx="200" cy="37" r="12" fill="#ffb279" />
+    </svg>
+    <p>WERLD · 2126</p>
+    <h1>百年时钟</h1>
+    从这颗星球诞生，到一百年后的今天<time>2026 — 2126</time
+    ><progress max="1" value="0"></progress>
+    <footer><span>2026.12.16</span><span>2126.12.16</span></footer>
+  </main>
+  <script>
+    const start = Date.parse("2026-12-16T00:00:00+08:00"),
+      end = Date.parse("2126-12-16T00:00:00+08:00");
+    function update() {
+      let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      document.querySelector("time").textContent =
+        Math.floor(s / 86400) +
+        " 天 " +
+        [3600, 60, 1]
+          .map((n, i) =>
+            String(Math.floor(s / n) % (i ? 60 : 24)).padStart(2, "0"),
+          )
+          .join(":");
+      document.querySelector("progress").value =
+        (Date.now() - start) / (end - start);
+    }
+    update();
+    setInterval(update, 1000);
+  </script>
+</html>
